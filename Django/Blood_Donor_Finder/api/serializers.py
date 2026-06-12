@@ -1,0 +1,30 @@
+from rest_framework import serializers
+from .models import Donor, BloodRequest
+
+
+class DonorSerializer(serializers.ModelSerializer):
+
+    def validate_age(self, value):
+
+        if value < 18:
+            raise serializers.ValidationError(
+                "Donor must be at least 18 years old."
+            )
+
+        if value > 65:
+            raise serializers.ValidationError(
+                "Donor age cannot exceed 65 years."
+            )
+
+        return value
+
+    class Meta:
+        model = Donor
+        fields = "__all__"
+
+
+class BloodRequestSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = BloodRequest
+        fields = "__all__"
