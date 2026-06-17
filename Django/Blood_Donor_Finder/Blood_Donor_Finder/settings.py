@@ -79,9 +79,9 @@ WSGI_APPLICATION = 'Blood_Donor_Finder.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'blood_finder',
+        'NAME': 'django28',
         'USER':'root',
-        'PASSWORD':'Rithu@1234',
+        'PASSWORD':'root',
         'HOST':'localhost',
         
         'PORT':3306
@@ -137,3 +137,13 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
 ]
+
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp-relay.brevo.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = "aed3e1001@smtp-brevo.com"
+DEFAULT_FROM_EMAIL = "naniseetha9030@gmail.com"
+EMAIL_HOST_PASSWORD = ""

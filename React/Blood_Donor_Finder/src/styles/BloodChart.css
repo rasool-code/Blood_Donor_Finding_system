@@ -1,0 +1,18 @@
+.analytics-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.section-header h2 {
+  color: #d50000;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.chart-frame {
+  position: relative;
+  height: 350px;
+}

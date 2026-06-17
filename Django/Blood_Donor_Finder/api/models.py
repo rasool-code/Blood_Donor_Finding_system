@@ -1,6 +1,7 @@
 from django.db import models
 
 
+
 class Donor(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField()
@@ -8,7 +9,6 @@ class Donor(models.Model):
     blood_group = models.CharField(max_length=5)
     city = models.CharField(max_length=50)
     age = models.IntegerField()
-
     gender = models.CharField(max_length=10)
 
    

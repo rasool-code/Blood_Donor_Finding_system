@@ -1,6 +1,7 @@
 import { useState } from "react";
 import api from "../api";
 
+
 function RequestBlood() {
 
   const [form, setForm] = useState({
@@ -14,6 +15,10 @@ function RequestBlood() {
   const submitRequest = async (e) => {
 
     e.preventDefault();
+    if (!/^\d{10}$/.test(form.phone)) {
+  alert("Phone number must contain exactly 10 digits");
+  return;
+}
 
     await api.post("requests/", form);
 
@@ -94,14 +99,18 @@ function RequestBlood() {
 
             <div className="col-md-2">
               <input
+                type="tel"
                 className="form-control"
                 placeholder="Phone"
+                value={form.phone}
+                maxLength="10"
                 onChange={(e) =>
                   setForm({
                     ...form,
-                    phone: e.target.value
+                    phone: e.target.value.replace(/\D/g, "").slice(0, 10)
                   })
                 }
+                required
               />
             </div>
 

@@ -123,7 +123,8 @@ body {
 }
 
 .request-body {
-  padding: 20px;
+  padding-left: 2vw;
+  margin:30px
 }
 
 .request-info {

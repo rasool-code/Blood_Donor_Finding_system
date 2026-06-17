@@ -1,6 +1,9 @@
 import { FaTint } from "react-icons/fa";
+import { Link } from "react-router-dom";
+
 
 function Navbar() {
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
 
@@ -24,31 +27,31 @@ function Navbar() {
           <ul className="navbar-nav ms-auto">
 
             <li className="nav-item">
-              <a className="nav-link" href="#home">
+              <Link className="nav-link" to="/#home">
                 Home
-              </a>
+              </Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#donors">
-                Donors
-              </a>
+              <Link className="nav-link" to="/Donor-list">
+              Find Donors
+              </Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#requests">
-                Request Blood
-              </a>
+              <Link className="nav-link" to="/register-donor">
+              Register
+              </Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#register-section">
-                Register
-              </a>
+              <Link className="nav-link" to="/request-blood">
+              Request Blood
+              </Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#footer">
+              <a className="nav-link" href="/#footer">
                 Contact
               </a>
             </li>

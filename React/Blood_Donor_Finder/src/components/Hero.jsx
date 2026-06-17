@@ -1,60 +1,80 @@
+import { motion } from "framer-motion";
 import bloodHero from "../assets/blood-hero.png";
 import { useNavigate } from "react-router-dom";
 
 function Hero() {
   const navigate = useNavigate();
 
-  const openRegisterPage = () => {
+    const openRegisterPage = () => {
     navigate("/register-donor");
   };
 
+  const openRequestPage = () => {
+    navigate("/request-blood");
+  };
   const scrollToRequest = () => {
-    document
-      .getElementById("request-section")
-      ?.scrollIntoView({
-        behavior: "smooth",
-      });
+    document.getElementById("request-section")?.scrollIntoView({
+      behavior: "smooth",
+    });
   };
 
   return (
-    <section id="home" className="hero">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-md-6">
-            <h1>Save a Life</h1>
+    <section className="hero-section" id="home">
+      <div className="hero-content">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="hero-copy"
+        >
+          <h1 className="eyebrow">Save a Life</h1>
 
-            <h2>Donate Blood, Be a Hero</h2>
+          <h2 style={{ color: "red" }}>
+            Donate Blood, Be a Hero
+          </h2>
 
-            <p>
-              Find blood donors near you in seconds.
-              Every drop can make a difference.
-            </p>
+          <p>
+            Find blood donors near you in seconds.
+            Every drop can make a difference.
+          </p>
 
+          <div className="hero-buttons">
             <button
-              className="btn btn-danger me-3"
+              className="btn btn-lg"
+              style={{
+                backgroundColor: "red",
+                color: "white",
+                border: "none",
+              }}
               onClick={openRegisterPage}
             >
               Register as Donor
             </button>
 
             <button
-              className="btn btn-outline-danger"
-              onClick={scrollToRequest}
+              className="btn btn-lg request-btn"
+              onClick={openRequestPage}
             >
               Request Blood
             </button>
           </div>
-
-          <div className="col-md-6 text-center">
-            <img
-              src={bloodHero}
-              alt="Blood Donation"
-              className="img-fluid"
-              style={{ maxHeight: "350px" }}
-            />
-          </div>
-        </div>
+        </motion.div>
       </div>
+
+      <motion.div
+        className="hero-visual"
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="hero-drop-card">
+          <img
+            src={bloodHero}
+            alt="Blood Donation"
+            className="hero-drop-image"
+          />
+        </div>
+      </motion.div>
     </section>
   );
 }

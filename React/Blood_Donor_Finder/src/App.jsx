@@ -14,38 +14,28 @@ import BloodChart from "./components/BloodChart";
 import Footer from "./components/Footer";
 import RequestList from "./components/RequestList";
 
-function Home() {
-  const [filters, setFilters] = useState({
-    blood: "",
-    city: "",
-  });
+import "./styles/Hero.css";
+import "./styles/BloodChart.css";
+import "./styles/Footer.css";
 
+function Home() {
   return (
     <>
       <Navbar />
-
       <Hero />
-
-      <SearchDonor
-        onSearch={(blood, city) =>
-          setFilters({ blood, city })
-        }
-      />
-
-      <DonorList filters={filters} />
-
-      <RequestBlood />
-      <RequestList />
-
       <Statistics />
       <BloodChart />
-
       <Footer />
     </>
   );
 }
 
 function App() {
+  const [filters, setFilters] = useState({
+    blood: "",
+    city: "",
+  });
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
@@ -56,6 +46,34 @@ function App() {
           <>
             <Navbar />
             <RegisterDonor />
+          </>
+        }
+      />
+
+      <Route
+        path="/request-blood"
+        element={
+          <>
+            <Navbar />
+            <RequestBlood />
+            <RequestList />
+          </>
+        }
+      />
+
+      <Route
+        path="/Donor-list"
+        element={
+          <>
+            <Navbar />
+
+            <SearchDonor
+              onSearch={(blood, city) =>
+                setFilters({ blood, city })
+              }
+            />
+
+            <DonorList filters={filters} />
           </>
         }
       />

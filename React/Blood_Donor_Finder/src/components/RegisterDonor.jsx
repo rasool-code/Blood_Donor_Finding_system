@@ -18,6 +18,10 @@ function RegisterDonor() {
 
   const submitDonor = async (e) => {
     e.preventDefault();
+    if (!/^\d{10}$/.test(form.phone)) {
+      alert("Phone number must contain exactly 10 digits");
+      return;
+    }
 
     // Age Validation
     if (Number(form.age) < 18 || Number(form.age) > 65) {
@@ -62,7 +66,7 @@ function RegisterDonor() {
       });
 
       // Go back to home page
-      navigate("/");
+      navigate("/Donor-list");
     } catch (error) {
       console.log(error.response?.data);
       alert("Failed to register donor");
@@ -104,17 +108,22 @@ function RegisterDonor() {
             </div>
 
             <div className="col-md-4">
-              <input
-                type="text"
-                className="form-control"
-                placeholder="Phone"
-                value={form.phone}
-                onChange={(e) =>
-                  setForm({ ...form, phone: e.target.value })
-                }
-                required
-              />
-            </div>
+                <input
+                  type="tel"
+                  className="form-control"
+                  placeholder="Phone Number"
+                  value={form.phone}
+                  maxLength="10"
+                  pattern="[0-9]{10}"
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      phone: e.target.value.replace(/\D/g, "").slice(0, 10),
+                    })
+                  }
+                  required
+                />
+              </div>
 
             <div className="col-md-3">
               <select
@@ -179,6 +188,9 @@ function RegisterDonor() {
             </div>
 
             <div className="col-md-6">
+              <label className="form-label">
+                Last Blood Donation Date
+              </label>
               <input
                 type="date"
                 className="form-control"
@@ -192,11 +204,12 @@ function RegisterDonor() {
               />
             </div>
 
-            <div className="col-md-6">
+            <div style={{ marginTop: '6.2vh' }} className="col-md-6">
               <button type="submit" className="btn btn-danger w-100">
                 Register Donor
               </button>
             </div>
+            
 
           </div>
         </form>
@@ -204,5 +217,6 @@ function RegisterDonor() {
     </div>
   );
 }
+
 
 export default RegisterDonor;
