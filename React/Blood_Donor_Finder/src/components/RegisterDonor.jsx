@@ -19,13 +19,27 @@ function RegisterDonor() {
   const submitDonor = async (e) => {
     e.preventDefault();
 
+    // Email Validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(form.email)) {
+      alert("Please enter a valid email address");
+      return;
+    }
+
+    // Phone Validation
+    if (form.phone.length !== 10) {
+      alert("Mobile number must contain exactly 10 digits");
+      return;
+    }
+
     // Age Validation
     if (Number(form.age) < 18 || Number(form.age) > 65) {
       alert("Donor age must be between 18 and 65 years");
       return;
     }
 
-    // Donation Interval Validation (FIXED - using DAYS)
+    // Donation Interval Validation
     if (form.last_donation_date) {
       const today = new Date();
       const lastDonation = new Date(form.last_donation_date);
@@ -47,9 +61,10 @@ function RegisterDonor() {
     try {
       await api.post("donors/", form);
 
-      alert("Donor Registered Successfully");
+      alert(
+        "Donor Registered Successfully!\nA confirmation email has been sent."
+      );
 
-      // Reset form
       setForm({
         name: "",
         email: "",
@@ -61,7 +76,6 @@ function RegisterDonor() {
         last_donation_date: "",
       });
 
-      // Go back to home page
       navigate("/");
     } catch (error) {
       console.log(error.response?.data);
@@ -105,13 +119,20 @@ function RegisterDonor() {
 
             <div className="col-md-4">
               <input
-                type="text"
+                type="tel"
                 className="form-control"
-                placeholder="Phone"
+                placeholder="Phone Number"
                 value={form.phone}
-                onChange={(e) =>
-                  setForm({ ...form, phone: e.target.value })
-                }
+                onChange={(e) => {
+                  const value = e.target.value.replace(/\D/g, "");
+
+                  if (value.length <= 10) {
+                    setForm({
+                      ...form,
+                      phone: value,
+                    });
+                  }
+                }}
                 required
               />
             </div>
@@ -121,7 +142,10 @@ function RegisterDonor() {
                 className="form-select"
                 value={form.blood_group}
                 onChange={(e) =>
-                  setForm({ ...form, blood_group: e.target.value })
+                  setForm({
+                    ...form,
+                    blood_group: e.target.value,
+                  })
                 }
                 required
               >
@@ -193,7 +217,10 @@ function RegisterDonor() {
             </div>
 
             <div className="col-md-6">
-              <button type="submit" className="btn btn-danger w-100">
+              <button
+                type="submit"
+                className="btn btn-danger w-100"
+              >
                 Register Donor
               </button>
             </div>

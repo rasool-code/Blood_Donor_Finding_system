@@ -1,5 +1,4 @@
 import "./App.css";
-
 import { Routes, Route } from "react-router-dom";
 import { useState } from "react";
 
@@ -48,14 +47,17 @@ function Home() {
 function App() {
   return (
     <Routes>
+      {/* Home Page */}
       <Route path="/" element={<Home />} />
 
+      {/* Donor Registration Page */}
       <Route
         path="/register-donor"
         element={
           <>
             <Navbar />
             <RegisterDonor />
+            <Footer />
           </>
         }
       />
