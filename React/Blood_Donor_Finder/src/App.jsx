@@ -13,6 +13,10 @@ import Statistics from "./components/Statistics";
 import BloodChart from "./components/BloodChart";
 import Footer from "./components/Footer";
 import RequestList from "./components/RequestList";
+import AuthPage from "./components/AuthPage";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import "./styles/Hero.css";
 import "./styles/BloodChart.css";
@@ -38,43 +42,75 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+    
+      <Route
+          path="/"
+          element={<AuthPage />}
+        />
+
+        <Route
+          path="/auth"
+          element={<AuthPage />}
+        />
+
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
+        />
 
       <Route
         path="/register-donor"
         element={
-          <>
-            <Navbar />
-            <RegisterDonor />
-          </>
+          <ProtectedRoute>
+            <>
+              <Navbar />
+              <RegisterDonor />
+            </>
+          </ProtectedRoute>
         }
       />
 
       <Route
         path="/request-blood"
         element={
-          <>
-            <Navbar />
-            <RequestBlood />
-            <RequestList />
-          </>
+          <ProtectedRoute>
+            <>
+              <Navbar />
+              <RequestBlood />
+              <RequestList />
+            </>
+          </ProtectedRoute>
         }
       />
 
       <Route
-        path="/Donor-list"
+        path="/donor-list"
         element={
-          <>
-            <Navbar />
-
-            <SearchDonor
-              onSearch={(blood, city) =>
-                setFilters({ blood, city })
-              }
-            />
-
-            <DonorList filters={filters} />
-          </>
+          <ProtectedRoute>
+            <>
+              <Navbar />
+              <SearchDonor
+                onSearch={(blood, city) =>
+                  setFilters({ blood, city })
+                }
+              />
+              <DonorList filters={filters} />
+            </>
+          </ProtectedRoute>
         }
       />
     </Routes>

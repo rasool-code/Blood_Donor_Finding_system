@@ -1,69 +1,122 @@
 import { FaTint } from "react-icons/fa";
-import { Link } from "react-router-dom";
-
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 function Navbar() {
+const navigate = useNavigate();
+const location = useLocation();
 
-  return (
-    <nav className="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+const logout = () => {
+localStorage.removeItem("token");
+navigate("/login");
+};
 
-      <div className="container">
+const goToFooter = () => {
+if (location.pathname !== "/home") {
+navigate("/home");
 
-        <a className="navbar-brand fw-bold" href="#home">
-          <FaTint className="me-2" />
-          Blood Donor Finder System
-        </a>
+  setTimeout(() => {
+    document
+      .getElementById("footer")
+      ?.scrollIntoView({
+        behavior: "smooth",
+      });
+  }, 300);
+} else {
+  document
+    .getElementById("footer")
+    ?.scrollIntoView({
+      behavior: "smooth",
+    });
+}
 
-        <button
-          className="navbar-toggler"
-          data-bs-toggle="collapse"
-          data-bs-target="#menu"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+};
 
-        <div className="collapse navbar-collapse" id="menu">
+return ( <nav className="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top"> <div className="container">
 
-          <ul className="navbar-nav ms-auto">
+    <Link
+      className="navbar-brand fw-bold"
+      to="/home"
+    >
+      <FaTint className="me-2" />
+      Blood Donor Finder System
+    </Link>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/#home">
-                Home
-              </Link>
-            </li>
+    <button
+      className="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu"
+    >
+      <span className="navbar-toggler-icon"></span>
+    </button>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/Donor-list">
-              Find Donors
-              </Link>
-            </li>
+    <div
+      className="collapse navbar-collapse"
+      id="menu"
+    >
+      <ul className="navbar-nav ms-auto">
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/register-donor">
-              Register
-              </Link>
-            </li>
+        <li className="nav-item">
+          <Link
+            className="nav-link"
+            to="/home"
+          >
+            Home
+          </Link>
+        </li>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/request-blood">
-              Request Blood
-              </Link>
-            </li>
+        <li className="nav-item">
+          <Link
+            className="nav-link"
+            to="/donor-list"
+          >
+            Find Donors
+          </Link>
+        </li>
 
-            <li className="nav-item">
-              <a className="nav-link" href="/#footer">
-                Contact
-              </a>
-            </li>
+        <li className="nav-item">
+          <Link
+            className="nav-link"
+            to="/register-donor"
+          >
+            Register
+          </Link>
+        </li>
 
-          </ul>
+        <li className="nav-item">
+          <Link
+            className="nav-link"
+            to="/request-blood"
+          >
+            Request Blood
+          </Link>
+        </li>
 
-        </div>
+        <li className="nav-item">
+          <button
+            className="nav-link btn btn-link"
+            onClick={goToFooter}
+          >
+            Contact
+          </button>
+        </li>
 
-      </div>
+        <li className="nav-item ms-2">
+          <button
+            className="btn btn-light"
+            onClick={logout}
+          >
+            Logout
+          </button>
+        </li>
 
-    </nav>
-  );
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+);
 }
 
 export default Navbar;

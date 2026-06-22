@@ -11,8 +11,66 @@ from .models import Donor, BloodRequest
 from .serializers import DonorSerializer, BloodRequestSerializer
 from rest_framework.decorators import api_view, permission_classes
 
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate
+
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework import status
+
+from rest_framework_simplejwt.tokens import RefreshToken
 
 
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def register(request):
+
+    username = request.data.get("username")
+    email = request.data.get("email")
+    password = request.data.get("password")
+
+    if User.objects.filter(username=username).exists():
+        return Response(
+            {"message": "Username already exists"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    User.objects.create_user(
+        username=username,
+        email=email,
+        password=password
+    )
+
+    return Response({
+        "message": "User Registered Successfully"
+    })
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def login(request):
+
+    username = request.data.get("username")
+    password = request.data.get("password")
+
+    user = authenticate(
+        username=username,
+        password=password
+    )
+
+    if user:
+        refresh = RefreshToken.for_user(user)
+
+        return Response({
+            "access": str(refresh.access_token),
+            "refresh": str(refresh)
+        })
+
+    return Response(
+        {"message": "Invalid Credentials"},
+        status=status.HTTP_401_UNAUTHORIZED
+    )
 
 
 
